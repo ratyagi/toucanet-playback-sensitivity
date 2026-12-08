@@ -226,3 +226,10 @@ First real run of `src/robustness.py` (exploratory, none of it can change the ve
 - Result: pre against baseline is already 0.82, and post over pre is 0.77 (p = 0.50 recorder-day, 0.58 two-way) for window 0 to 60, and 0.81 (p = 0.59, 0.65) for window 15 to 60.
 - Reading: the lower post rate against baseline is mostly a lower rate over the whole event period, not a drop after time zero. Against the pre window there is no detectable change, which agrees with the linear model.
 - This readout was chosen after the first result, so it is labeled as such in the report. The specified post-against-baseline effect stays reported.
+
+## 2026-12-08: Listening review done, rubric wording clarified after the fact
+
+- The blind review of the 200 clips was done by the experiment owner alone, with the key closed until the sheet was complete. Sheet: `results/listening/review_sheet_completed.csv` (120 yes, 69 no, 11 unsure). `src/analyze_listening.py` was run once on it, unchanged.
+- The planned rubric change for presence events (audible sound made by people who were present) was not made before listening. The review ran with the original wording ("simulated human presence is clearly audible"). The clarification is recorded in `PROTOCOL.md` as written after the review. It does not change any answer.
+- Exclusions and sampling weights are now documented in `PROTOCOL.md`. No number changed.
+- The result stays descriptive and cannot change the verdict.
