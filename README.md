@@ -4,7 +4,7 @@ Tests whether the apparent acoustic response to simulated human presence is a bi
 
 Part of Team Toucanet (Kashmir World Foundation), Fall 2026. Feeds Fall Plan next step 2 (stability vs. ecological interpretability) and the December go/no-go on the current embedding paradigm.
 
-**Status (November 19, 2026):** analysis for Weeks 1 to 8 is complete and committed. Week 9 (robustness checks and result figures) is done and awaiting commit. The pre-registered verdict is **inconclusive**. The lead's feedback of November 12 is built into the plan below (Weeks 7 to 12). The result is not yet ready to support a biological-versus-direct-sound conclusion.
+**Status (December 8, 2026):** analysis for Weeks 1 to 9 is complete and committed. The blind listening review (Week 10) is done and analysed, and awaits commit. The Week 10 documentation and the Week 11 report, deck and clean-clone check are still to do. The pre-registered verdict is **inconclusive**. The lead's feedback of November 12 is built into the plan below (Weeks 7 to 12). The result is not yet ready to support a biological-versus-direct-sound conclusion.
 
 ## Why this matters
 
@@ -102,13 +102,13 @@ Fixed in `PREREGISTRATION.md`. The design document gives no numeric thresholds, 
 - [x] Pre-registered decision rules applied in `src/decision.py` to the Week 2 models and Week 3 placebo tables (`results/tables/decision_summary.csv`).
 - [x] Per-recorder view of the primary test (`results/tables/recorder_coverage.csv`).
 - [x] Result: the gate fails (variant 1, two-sided p = 0.64), so the verdict is **inconclusive** and the other variants are descriptive.
-- [ ] Count model (secondary): specification fixed in `DEVIATIONS.md` before fitting. Carried to Week 9.
+- [x] Count model (secondary): specification fixed in `DEVIATIONS.md` before fitting. Carried to Week 9 and done there.
 
 ### Week 5: Diagnostics
 - [x] Plot YAMNet-positive clips, call rate, and taxa count around each human-presence event (`results/figures/event_diagnostics_<recorder>.png`).
 - [x] Exploratory split: 22 events with a YAMNet detection vs. 7 without. Descriptive only, confounded with recorder (`results/tables/yamnet_split_*.csv`).
 - [x] Listening sample drawn with a fixed seed (100 YAMNet-positive, 100 YAMNet-negative; `results/listening/`) and a review protocol (`results/listening/PROTOCOL.md`).
-- [ ] Blind listening review. Carried to Week 10.
+- [x] Blind listening review. Carried to Week 10 and done there (December 8).
 
 ### Week 6: Write-up (first version)
 - [x] One results table: variant x effect size x interval x N (`results/tables/results_table.csv`).
@@ -146,11 +146,11 @@ All three are exploratory and cannot change the verdict. Specifications are fixe
 ### Week 10: Listening review
 - [ ] Document the exclusions (2,400 overlapped clips, 63 of 167 positive clips, off-trail events) and the sampling weights in `results/listening/PROTOCOL.md` and the report.
 - [ ] Describe the positive sample as nearly a census: 100 of 104 eligible clips, 75 of 104 from Audio_Moth_6, none from Audio_Moth_3.
-- [ ] Get the audio files: run `notebooks/fetch_listening_clips.ipynb` in Google Colab. It finds the 200 clips in the shared Drive folder, saves them as `L001.wav` to `L200.wav` in a new Drive folder, checks each is 3 seconds long, and writes a tar. It must report 200 of 200 found. `src/prepare_listening_audio.py` does the same from a local folder. The notebook is generated from `sample_key.csv` by `src/make_colab_fetch_notebook.py`.
+- [x] Get the audio files: run `notebooks/fetch_listening_clips.ipynb` in Google Colab. It finds the 200 clips in the shared Drive folder, saves them as `L001.wav` to `L200.wav` in a new Drive folder, checks each is 3 seconds long, and writes a tar. It must report 200 of 200 found. `src/prepare_listening_audio.py` does the same from a local folder. The notebook is generated from `sample_key.csv` by `src/make_colab_fetch_notebook.py`.
 - [ ] Adjust the rubric wording for presence events: audible sound made by people who were present.
-- [ ] Review all 200 clips blind to the label and the position. Do not edit answers after the summary is seen.
+- [x] Review all 200 clips blind to the label and the position. Do not edit answers after the summary is seen. Saved as `results/listening/review_sheet_completed.csv` (120 yes, 69 no, 11 unsure).
 - [ ] Single reviewer, no second rater: the experiment owner reviews all 200 clips. This was agreed with the lead on November 19. State in the report that the review is not independent.
-- [ ] Run `src/analyze_listening.py`. Report weighted and unweighted shares, with "unsure" shown separately.
+- [x] Run `src/analyze_listening.py`. Report weighted and unweighted shares, with "unsure" shown separately. Output: `results/tables/listening_summary.csv` (YAMNet-positive 100 of 100 audible; YAMNet-negative 20 of 100, 18% pool-weighted). The report text is still to write (Week 11).
 - **Done when:** `listening_summary.csv` is committed and the report states the single-reviewer limit.
 
 ### Week 11: Final report, deck, and reproducibility check
@@ -171,7 +171,7 @@ All three are exploratory and cannot change the verdict. Specifications are fixe
 
 ## Open issues
 
-Updated November 19, 2026.
+Updated December 8, 2026.
 
 **Resolved**
 - **`Sim Relative Time`:** the lead confirmed the description (November 19). Time zero is the moment the event took place. Windows stay worded as "after time zero", because no sound was played for human presence.
@@ -185,9 +185,9 @@ Updated November 19, 2026.
 - **Fit stability:** 31 of 72 model fits used the optimizer fallback and one had no valid standard error. This is the lead's fitting code, unchanged. Question: any preferred handling?
 
 **Open in this repository**
-- **Count model standard errors (Week 9):** clustering by recorder and date at once gives no valid standard error with 6 recorders and 5 dates, found on simulated data. The main standard error clusters by recorder-day, and the two-way version is reported next to it. Logged in `DEVIATIONS.md`. Results are not yet run.
+- **Count model standard errors (Week 9):** clustering by recorder and date at once gives no valid standard error with 6 recorders and 5 dates, found on simulated data. The main standard error clusters by recorder-day, and the two-way version is reported next to it. Logged in `DEVIATIONS.md`. Both versions are reported (p = 0.03 or 0.16).
 - **Thin baselines (Week 9):** Audio_Moth_5 and 6 hold 16 of 29 events and have no presence-free days. The reference baseline also includes the event's own day. The leave-own-day-out check tests this.
-- **Listening review (Week 10):** the audio files are not yet in hand. The review is single-rater, so it is not independent.
+- **Listening review (Week 10):** done and analysed. The review is single-rater, so it is not independent, and the report must say so. The rubric wording for presence events was not changed before the review. The exclusions and weights still need documenting in `PROTOCOL.md`.
 - **Progress deck (Week 11):** it still uses the old wording and the draft label.
 - **Conclusion:** the verdict is inconclusive, so the result does not yet support a biological-versus-direct-sound conclusion.
 
