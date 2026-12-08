@@ -4,7 +4,7 @@ Tests whether the apparent acoustic response to simulated human presence is a bi
 
 Part of Team Toucanet (Kashmir World Foundation), Fall 2026. Feeds Fall Plan next step 2 (stability vs. ecological interpretability) and the December go/no-go on the current embedding paradigm.
 
-**Status (December 8, 2026):** analysis for Weeks 1 to 10 is complete and committed. The final report and deck (Week 11) are written and await commit. The clean-clone check and the handover are still to do. The pre-registered verdict is **inconclusive**. The lead's feedback of November 12 is built into the plan below (Weeks 7 to 12). The result is not yet ready to support a biological-versus-direct-sound conclusion.
+**Status (December 8, 2026):** Weeks 1 to 11 are complete and committed, including the final report, the final deck and a clean-clone reproducibility check. Only the handover (Week 12) is left. The pre-registered verdict is **inconclusive** and the recommendation is **hold**. The pre-registered verdict is **inconclusive**. The lead's feedback of November 12 is built into the plan below (Weeks 7 to 12). The result is not yet ready to support a biological-versus-direct-sound conclusion.
 
 ## Why this matters
 
@@ -144,12 +144,12 @@ All three are exploratory and cannot change the verdict. Specifications are fixe
 - **Done when:** three result tables are committed in `results/tables/`, each with a convergence or estimability flag, and the tests pass. Met once committed.
 
 ### Week 10: Listening review
-- [ ] Document the exclusions (2,400 overlapped clips, 63 of 167 positive clips, off-trail events) and the sampling weights in `results/listening/PROTOCOL.md` and the report. `PROTOCOL.md` is done; the report is Week 11.
+- [x] Document the exclusions (2,400 overlapped clips, 63 of 167 positive clips, off-trail events) and the sampling weights in `results/listening/PROTOCOL.md` and the report. `PROTOCOL.md` is done; the report is Week 11.
 - [x] Describe the positive sample as nearly a census: 100 of 104 eligible clips, 75 of 104 from Audio_Moth_6, none from Audio_Moth_3. Done in `PROTOCOL.md`; the report repeats it in Week 11.
 - [x] Get the audio files: run `notebooks/fetch_listening_clips.ipynb` in Google Colab. It finds the 200 clips in the shared Drive folder, saves them as `L001.wav` to `L200.wav` in a new Drive folder, checks each is 3 seconds long, and writes a tar. It must report 200 of 200 found. `src/prepare_listening_audio.py` does the same from a local folder. The notebook is generated from `sample_key.csv` by `src/make_colab_fetch_notebook.py`.
 - [x] Adjust the rubric wording for presence events: audible sound made by people who were present. Recorded in `PROTOCOL.md` as a clarification after the review, because the review ran with the original wording.
 - [x] Review all 200 clips blind to the label and the position. Do not edit answers after the summary is seen. Saved as `results/listening/review_sheet_completed.csv` (120 yes, 69 no, 11 unsure).
-- [ ] Single reviewer, no second rater: the experiment owner reviews all 200 clips. This was agreed with the lead on November 19. State in the report that the review is not independent.
+- [x] Single reviewer, no second rater: the experiment owner reviews all 200 clips. This was agreed with the lead on November 19. State in the report that the review is not independent.
 - [x] Run `src/analyze_listening.py`. Report weighted and unweighted shares, with "unsure" shown separately. Output: `results/tables/listening_summary.csv` (YAMNet-positive 100 of 100 audible; YAMNet-negative 20 of 100, 18% pool-weighted). The report text is still to write (Week 11).
 - **Done when:** `listening_summary.csv` is committed and the report states the single-reviewer limit.
 
@@ -159,7 +159,7 @@ All three are exploratory and cannot change the verdict. Specifications are fixe
 - [x] Keep the statement that the result is not yet ready to support a biological-versus-direct-sound conclusion.
 - [x] Update the limitations list: clustered standard errors, the confirmed `Sim Relative Time` description (one 3-second clip per event timestamp), the off-trail window, and the thin baselines at Audio_Moth_5 and 6.
 - [x] Rebuild the deck (`docs/`): `src/make_deck.py` writes `docs/final_review_source.html` from the tables, and `docs/Playback_Experiment_Final_Report.pdf` is its PDF. The November 5 deck stays as a snapshot.
-- [ ] Reproducibility check: clone the repository into a clean folder, create the environment, run steps 1 to 14, and compare every table, the report and the deck HTML with the committed ones.
+- [x] Reproducibility check: clone the repository into a clean folder, create the environment, run steps 1 to 14, and compare every table, the report and the deck HTML with the committed ones. Done December 8: all tables, `REPORT.md`, the deck HTML and `sample_key.csv` identical (ignoring line endings), and the four result figures pixel-identical. The blank `review_sheet.csv` is regenerated by step 10.
 - **Done when:** the clean-clone run reproduces all tables, and the report has been read through once for accuracy.
 
 ### Week 12: Handover
@@ -171,24 +171,23 @@ All three are exploratory and cannot change the verdict. Specifications are fixe
 
 ## Open issues
 
-Updated December 8, 2026.
+Updated December 8, 2026. Nothing in this repository is open. The verdict is inconclusive, which is a result and not an issue.
 
 **Resolved**
-- **`Sim Relative Time`:** the lead confirmed the description (November 19). Time zero is the moment the event took place. Windows stay worded as "after time zero", because no sound was played for human presence.
+- **`Sim Relative Time`:** the lead confirmed the description (November 19). Time zero is the moment the event took place. Windows are worded "after time zero", because no sound was played for human presence.
 - **Second listening reviewer:** not needed. The experiment owner reviews alone, agreed with the lead (November 19). The report states that the review is not independent.
 - **Exact 20-60 minute YAMNet-excluded analysis:** added as variant 4c (Week 8). The verdict did not change.
+- **Count model standard errors:** the main standard error clusters by recorder-day. The two-way version is reported next to it (p = 0.03 or 0.16). Logged in `DEVIATIONS.md`.
+- **Thin baselines at Audio_Moth_5 and 6:** tested with the leave-own-day-out check, which does not change the picture. Stated as a limitation in the report.
+- **Listening review:** done and analysed (December 8). Single reviewer, stated in the report. Results are in `results/tables/listening_summary.csv`.
+- **Progress deck:** the final deck replaces the November 5 wording and the draft label. The November 5 deck stays as a snapshot.
+- **Reproducibility:** a clean clone rebuilt every table, `REPORT.md`, the deck HTML and the listening sample identically (December 8). The four result figures are pixel-identical.
 
-**Needs the lead's answer**
-- **Off-trail events:** the lead confirms the assumed effect interval is 600 seconds before to 600 seconds after, on trail and off trail alike. The dataset still labels the 2 off-trail events only from 0 to +5 minutes. No result depends on the label (contamination uses 10 minutes either side for every presence event). The 2 events are not in the listening pool, which is already drawn with a fixed seed. Question: add them?
-- **Placebo exclusion:** the position-matched drop was implemented and logged. Question: is it the intended choice?
-- **December LODO table:** the Fall Plan names no owner for collecting this experiment's result. Question: who collects it?
-- **Fit stability:** 31 of 72 model fits used the optimizer fallback and one had no valid standard error. This is the lead's fitting code, unchanged. Question: any preferred handling?
-
-**Open in this repository**
-- **Count model standard errors (Week 9):** clustering by recorder and date at once gives no valid standard error with 6 recorders and 5 dates, found on simulated data. The main standard error clusters by recorder-day, and the two-way version is reported next to it. Logged in `DEVIATIONS.md`. Both versions are reported (p = 0.03 or 0.16).
-- **Thin baselines (Week 9):** Audio_Moth_5 and 6 hold 16 of 29 events and have no presence-free days. The reference baseline also includes the event's own day. The leave-own-day-out check tests this.
-- **Listening review (Week 10):** done and analysed. The review is single-rater, so it is not independent, and the report must say so. The rubric wording for presence events was not changed before the review. The exclusions and weights are documented in `PROTOCOL.md`.
-- **Conclusion:** the verdict is inconclusive, so the result does not yet support a biological-versus-direct-sound conclusion.
+**Questions for the lead (they do not block this work; no result depends on the answers)**
+- **Off-trail events:** the dataset labels the 2 off-trail events from 0 to +5 minutes, while the assumed interval is 600 seconds either side. Should they be added to the listening pool?
+- **Placebo exclusion:** the position-matched drop was implemented and logged. Is it the intended choice?
+- **December LODO table:** the Fall Plan names no owner for collecting this result. Who collects it?
+- **Fit stability:** 31 of 72 model fits used the optimizer fallback and one had no valid standard error. This is the lead's fitting code, unchanged. Any preferred handling?
 
 ## How to reproduce
 

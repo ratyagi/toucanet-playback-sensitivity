@@ -47,7 +47,7 @@ Events: 29 (11 complete isolated, 11 complete overlapping, 7 incomplete). The pr
 - **YAMNet detection split (descriptive).** Mean contrast -0.36 for the 22 events with a detection and -0.32 for the 7 without. The split is confounded with recorder.
 - **Listening review (descriptive, one reviewer, 200 clips).** YAMNet-positive clips: 100 of 100 had audible human presence (95% interval 0.96 to 1.00). YAMNet-negative clips: 20 of 100 did (18% weighted to the pool, 31% if the 11 unsure clips count). Share audible in the unflagged clips by position: -10 to -6 min 5%, -6 to -2 min 30%, -2 to +2 min 40%, +2 to +6 min 25%, +6 to +10 min 0%. It is highest at -2 to +2 min.
   - YAMNet flags are reliable here, but it misses audible human sound. Variants 4a to 4c remove only flagged clips, so they can still contain direct sound.
-  - Scope: on-trail events, clips with no overlapping simulated sound (clips overlapping a vehicle, gunshot or chainsaw were excluded). The reviewer is the experiment owner, so the review is not independent. Protocol: `results/listening/PROTOCOL.md`.
+  - Scope: on-trail events, clips with no overlapping simulated sound. Excluded: 2,400 clips overlapping a vehicle, gunshot or chainsaw (63 of 167 YAMNet-positive on-trail clips among them) and the 2 off-trail events. The positive sample is 100 of 104 eligible clips, nearly a census, with 75 of the 104 from Audio_Moth_6 and none from Audio_Moth_3. The reviewer is the experiment owner, so the review is not independent. Protocol: `results/listening/PROTOCOL.md`.
 
 Figures: `results/figures/fig_placebo.png`, `fig_leave_one_recorder_out.png`, `fig_count_model.png`.
 
