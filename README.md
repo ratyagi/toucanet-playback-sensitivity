@@ -4,7 +4,7 @@ Tests whether the apparent acoustic response to simulated human presence is a bi
 
 Part of Team Toucanet (Kashmir World Foundation), Fall 2026. Feeds Fall Plan next step 2 (stability vs. ecological interpretability) and the December go/no-go on the current embedding paradigm.
 
-**Status (December 8, 2026):** analysis for Weeks 1 to 9 is complete and committed. The blind listening review (Week 10) is done and analysed, and awaits commit. The Week 10 documentation and the Week 11 report, deck and clean-clone check are still to do. The pre-registered verdict is **inconclusive**. The lead's feedback of November 12 is built into the plan below (Weeks 7 to 12). The result is not yet ready to support a biological-versus-direct-sound conclusion.
+**Status (December 8, 2026):** analysis for Weeks 1 to 10 is complete and committed. The final report and deck (Week 11) are written and await commit. The clean-clone check and the handover are still to do. The pre-registered verdict is **inconclusive**. The lead's feedback of November 12 is built into the plan below (Weeks 7 to 12). The result is not yet ready to support a biological-versus-direct-sound conclusion.
 
 ## Why this matters
 
@@ -122,7 +122,7 @@ Fixed in `PREREGISTRATION.md`. The design document gives no numeric thresholds, 
 - [x] Record the field team's description of `Sim Relative Time` in `DEVIATIONS.md`, with the lead's confirmation marked pending. Confirmed on November 19 (see `DEVIATIONS.md`). `PREREGISTRATION.md` stays unedited and is read through the terminology entry. Prose uses "after time zero" and "labeled interval".
 - [x] Provenance for the lead's scripts (`src/lead/PROVENANCE.md`) and the reference files (`reference/PROVENANCE.md`), checked by `tests/test_provenance.py`.
 - [x] Group names "11 complete isolated, 11 complete overlapping, 7 incomplete" in the README and the report. The primary model uses 10 of the 11 isolated events.
-- [ ] Carried to Week 11: the progress deck still uses the old wording and the draft label.
+- [x] Carried to Week 11: the progress deck still uses the old wording and the draft label. Done in the final deck; the November 5 deck stays as a snapshot.
 - **Done when:** every table regenerates from the lead's hypotheses file, and the comparison with the draft run is documented. Met.
 
 ### Week 8: Decision rules, p-values, and variant 4c
@@ -154,12 +154,12 @@ All three are exploratory and cannot change the verdict. Specifications are fixe
 - **Done when:** `listening_summary.csv` is committed and the report states the single-reviewer limit.
 
 ### Week 11: Final report, deck, and reproducibility check
-- [ ] Regenerate `REPORT.md` with variant 4c, the p-value types, the exploratory checks, and the listening results.
-- [ ] Add the recommendation section: go, no-go, or hold, mapped from the verdict. State that the mapping was written after the verdict was known, and that it covers this experiment only, not the December decision.
-- [ ] Keep the statement that the result is not yet ready to support a biological-versus-direct-sound conclusion.
-- [ ] Update the limitations list: clustered standard errors, the confirmed `Sim Relative Time` description (one 3-second clip per event timestamp), the off-trail window, and the thin baselines at Audio_Moth_5 and 6.
-- [ ] Rebuild the deck (`docs/`).
-- [ ] Reproducibility check: clone the repository into a clean folder, create the environment, run steps 1 to 11, and compare every table with the committed one.
+- [x] Regenerate `REPORT.md` with variant 4c, the p-value types, the exploratory checks, and the listening results. `make_report.py` now also reads `results/tables/listening_summary.csv`.
+- [x] Add the recommendation section: go, no-go, or hold, mapped from the verdict. State that the mapping was written after the verdict was known, and that it covers this experiment only, not the December decision.
+- [x] Keep the statement that the result is not yet ready to support a biological-versus-direct-sound conclusion.
+- [x] Update the limitations list: clustered standard errors, the confirmed `Sim Relative Time` description (one 3-second clip per event timestamp), the off-trail window, and the thin baselines at Audio_Moth_5 and 6.
+- [x] Rebuild the deck (`docs/`): `src/make_deck.py` writes `docs/final_review_source.html` from the tables, and `docs/Playback_Experiment_Final_Report.pdf` is its PDF. The November 5 deck stays as a snapshot.
+- [ ] Reproducibility check: clone the repository into a clean folder, create the environment, run steps 1 to 14, and compare every table, the report and the deck HTML with the committed ones.
 - **Done when:** the clean-clone run reproduces all tables, and the report has been read through once for accuracy.
 
 ### Week 12: Handover
@@ -188,7 +188,6 @@ Updated December 8, 2026.
 - **Count model standard errors (Week 9):** clustering by recorder and date at once gives no valid standard error with 6 recorders and 5 dates, found on simulated data. The main standard error clusters by recorder-day, and the two-way version is reported next to it. Logged in `DEVIATIONS.md`. Both versions are reported (p = 0.03 or 0.16).
 - **Thin baselines (Week 9):** Audio_Moth_5 and 6 hold 16 of 29 events and have no presence-free days. The reference baseline also includes the event's own day. The leave-own-day-out check tests this.
 - **Listening review (Week 10):** done and analysed. The review is single-rater, so it is not independent, and the report must say so. The rubric wording for presence events was not changed before the review. The exclusions and weights are documented in `PROTOCOL.md`.
-- **Progress deck (Week 11):** it still uses the old wording and the draft label.
 - **Conclusion:** the verdict is inconclusive, so the result does not yet support a biological-versus-direct-sound conclusion.
 
 ## How to reproduce
@@ -277,17 +276,24 @@ Run from the repo root in PowerShell. The raw dataset is not in git and lives in
    ```
    Output: `results\figures\fig_variants.png`, `fig_placebo.png`, `fig_leave_one_recorder_out.png`, `fig_count_model.png`.
 
-13. Build the results table and the report (reads existing tables only; needs steps 8, 9, 11 and 12 first):
+13. Build the results table and the report (reads existing tables only; needs steps 8, 9, 11 and 12 first, and the listening summary from `src\analyze_listening.py`):
    ```
    .venv\Scripts\python tests\test_report.py
    .venv\Scripts\python src\make_report.py
    ```
    Output: `results\tables\results_table.csv` and `REPORT.md`.
+14. Build the final deck (reads existing tables only; needs step 13's inputs):
+   ```
+   .venv\Scripts\python tests\test_deck.py
+   .venv\Scripts\python src\make_deck.py
+   ```
+   Output: `docs\final_review_source.html`. Open it in Chrome and print to PDF (page size 1280 x 720 px, no margins, background graphics on) to get `docs\Playback_Experiment_Final_Report.pdf`.
 
 Seeds are fixed in the scripts (placebo default 20251002). Results in `results/intermediate/` are regenerated, never edited by hand. Choices fixed before analysis are in `PREREGISTRATION.md`; later changes go in `DEVIATIONS.md`.
 
 ## Presentation
 
+- Final deck: `docs/Playback_Experiment_Final_Report.pdf`, built by step 14 from the tables.
 - Progress review deck (November 5, 2026 snapshot): `docs/Playback_Experiment_Progress_Review.pdf`. The HTML source is `docs/progress_review_source.html`. Its numbers are copied from `REPORT.md` and are not regenerated.
 
 ## Data

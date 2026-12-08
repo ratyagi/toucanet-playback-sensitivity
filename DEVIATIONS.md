@@ -233,3 +233,12 @@ First real run of `src/robustness.py` (exploratory, none of it can change the ve
 - The planned rubric change for presence events (audible sound made by people who were present) was not made before listening. The review ran with the original wording ("simulated human presence is clearly audible"). The clarification is recorded in `PROTOCOL.md` as written after the review. It does not change any answer.
 - Exclusions and sampling weights are now documented in `PROTOCOL.md`. No number changed.
 - The result stays descriptive and cannot change the verdict.
+
+## 2026-12-08: Week 11 specification (final report, written before regenerating it)
+
+- `src/make_report.py` now also reads `results/tables/listening_summary.csv`. The report states the listening numbers from that table only, with the single-reviewer limit and the scope (on-trail clips with no overlapping simulated sound).
+- Recommendation mapping, written after the verdict was known (the verdict is inconclusive): inconclusive or mixed verdict gives **hold**; biological response gives go; direct contamination gives no-go. It covers this experiment only, not the December decision. For hold the report says: do not treat the disturbance signal as a clean ecological label, do not reject it either, collect the data listed under "To resolve it", then rerun.
+- Reading of the listening result in the report: YAMNet flags are reliable in the pool, but YAMNet misses audible human sound in unflagged clips, most often near time zero. Variants 4a to 4c remove only flagged clips, so they can still contain direct sound. This is descriptive and does not enter the decision rules.
+- Limitations list: adds the single reviewer and the off-trail window label. The YAMNet limitation now cites the listening result.
+- Status line changes from "working draft" to final report for handover. The statement that the result does not yet support a biological-versus-direct-sound conclusion stays.
+- `tests/test_report.py` is updated for these changes (status wording, listening line, recommendation, one-page limit raised from 90 to 110 lines).

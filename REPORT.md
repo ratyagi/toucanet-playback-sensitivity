@@ -1,6 +1,6 @@
 # Playback Experiment: results and verdict
 
-Status: working draft. Hypotheses: the lead's `configs/hypotheses.json`. Listening review pending.
+Status: final report for handover, December 2026. Hypotheses: the lead's `configs/hypotheses.json`.
 Dataset SHA-256: `54a74d263b668adc2253eda261c1b1f532086d2671c94d3ccd467bb36e3a5aeb`. All numbers come from `results/tables/` via `src/make_report.py`.
 
 ## Question
@@ -45,7 +45,9 @@ Events: 29 (11 complete isolated, 11 complete overlapping, 7 incomplete). The pr
 - **Leave-one-recorder-out.** Omitting Audio_Moth_6 flips the sign of the estimate (flagged in 2 of 12 refits). No omission brings p below 0.05 (smallest 0.13).
 - **By recorder (variant 1).** Audio_Moth_1 to 4 average +0.66 (5 events). Audio_Moth_5 and 6 average -1.91 (5 events). These two recorders have no presence-free days, so their baselines are thin.
 - **YAMNet detection split (descriptive).** Mean contrast -0.36 for the 22 events with a detection and -0.32 for the 7 without. The split is confounded with recorder.
-- **Listening review:** pending.
+- **Listening review (descriptive, one reviewer, 200 clips).** YAMNet-positive clips: 100 of 100 had audible human presence (95% interval 0.96 to 1.00). YAMNet-negative clips: 20 of 100 did (18% weighted to the pool, 31% if the 11 unsure clips count). Share audible in the unflagged clips by position: -10 to -6 min 5%, -6 to -2 min 30%, -2 to +2 min 40%, +2 to +6 min 25%, +6 to +10 min 0%. It is highest at -2 to +2 min.
+  - YAMNet flags are reliable here, but it misses audible human sound. Variants 4a to 4c remove only flagged clips, so they can still contain direct sound.
+  - Scope: on-trail events, clips with no overlapping simulated sound (clips overlapping a vehicle, gunshot or chainsaw were excluded). The reviewer is the experiment owner, so the review is not independent. Protocol: `results/listening/PROTOCOL.md`.
 
 Figures: `results/figures/fig_placebo.png`, `fig_leave_one_recorder_out.png`, `fig_count_model.png`.
 
@@ -54,17 +56,26 @@ Figures: `results/figures/fig_placebo.png`, `fig_leave_one_recorder_out.png`, `f
 - Only 5 days of recording, so time-of-day baselines rest on few days.
 - Audio_Moth_5 and 6 hold 16 of 29 events and have no strict placebo controls.
 - 7 of 29 events have an incomplete -3 h to +12 h path.
-- YAMNet non-detection does not prove the event was inaudible.
+- YAMNet non-detection does not prove the event was inaudible: the listening review found audible human sound in 20 of 100 unflagged clips.
+- The listening review has one reviewer (the experiment owner) and covers only clips with no overlapping simulated sound.
+- The dataset labels the 2 off-trail events from 0 to +5 minutes, while the lead's assumed interval is 600 seconds either side. No result depends on it. Question open with the lead.
 - Clustered standard errors are unstable with 6 recorders and 5 dates: the count-model p-value is 0.03 or 0.16 depending on how the clusters are drawn.
 - 31 of 72 model fits used the optimizer fallback, and one had no valid standard error.
 - Time zero is the moment the simulation event took place (confirmed by the lead, November 19, 2026). Each event is tied to one 3-second clip, so its timing is accurate to about one clip. Windows are described as minutes after time zero, not as after playback, because no sound was played for human presence.
 
+## Recommendation
+
+- **Hold**, for this experiment only. Hold means: do not treat the disturbance signal as a clean ecological label, and do not reject it either. Collect the data listed below, then rerun.
+- The mapping (inconclusive or mixed: hold; biological response: go; direct contamination: no-go) was written after the verdict was known. See `DEVIATIONS.md`. It does not decide the December go/no-go.
+- The result is not yet ready to support a biological-versus-direct-sound conclusion.
+
 ## For the December decision
 
 - Result to carry forward: inconclusive. The pre-registered test shows no detectable response, so neither a biological response nor the direct sound of the event can be attributed.
-- To resolve it: more events with clean baselines (recordings on days without simulated events at the Audio_Moth_5 and 6 sites), the lead's hypotheses file, and the listening review.
+- Direct human sound is audible in the recordings (listening review), so a call-rate change near an event should not be read as biology without accounting for it.
+- To resolve it: more events with clean baselines (recordings on days without simulated events at the Audio_Moth_5 and 6 sites) and the lead's answers on the open questions in `README.md`.
 
 ## Reproducibility
 
-- Steps 1 to 11 in `README.md` regenerate every table and figure. Seeds are fixed.
+- Steps 1 to 14 in `README.md` regenerate every table and figure. Seeds are fixed.
 - Choices were fixed in `PREREGISTRATION.md` before the analysis. Every later change is in `DEVIATIONS.md`.

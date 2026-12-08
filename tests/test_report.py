@@ -1,4 +1,5 @@
 """Tests for the report builder. Run: python tests/test_report.py"""
+import re
 import sys
 from pathlib import Path
 
@@ -16,6 +17,7 @@ def build():
                            pd.read_csv(T / "placebo_results.csv"), pd.read_csv(T / "variant_recorder_results.csv"),
                            pd.read_csv(T / "yamnet_split_summary.csv"),
                            tuple(pd.read_csv(T / f"robustness_{n}.csv") for n in ("count_model", "leave_own_day", "leave_one_recorder")),
+                           pd.read_csv(T / "listening_summary.csv"),
                            (REPO / "reference" / "dataset_checksum.txt").read_text().split()[0])
 
 
@@ -37,15 +39,26 @@ def test_report_style():
     text = build()
     assert "—" not in text and "–" not in text  # no em or en dashes
     assert "honest" not in text.lower()
-    assert len(text.splitlines()) < 90  # one page
+    assert len(text.splitlines()) < 110  # about one to two pages
 
 
 def test_verdict_labels():
     text = build()
-    assert "working draft" in text and "pending" in text
+    assert "final report for handover" in text and not re.search(r"\bpending\b", text.lower())
     assert "11 complete isolated, 11 complete overlapping, 7 incomplete" in text
     assert "DRAFT" not in text
     assert "post-playback" not in text.lower() and "direct playback" not in text.lower()
+
+
+def test_listening_and_recommendation_match_tables():
+    text = build()
+    lt = pd.read_csv(T / "listening_summary.csv").set_index("group")
+    neg = lt.loc["yamnet_negative_all"]
+    assert f"{int(neg['yes'])} of {int(neg['n'])} did" in text
+    assert f"{100 * neg['share_yes_pool_weighted']:.0f}% weighted" in text
+    assert "**Hold**" in text and "written after the verdict was known" in text
+    assert "not independent" in text
+    assert "not yet ready to support a biological-versus-direct-sound conclusion" in text
 
 
 if __name__ == "__main__":

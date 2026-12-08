@@ -57,7 +57,15 @@ def weighted_mean(df: pd.DataFrame) -> float:
     return float((df["events"] * df["mean_contrast"]).sum() / df["events"].sum())
 
 
-def build_report(variant_results, decision, placebo, recorders, split, robustness, checksum: str) -> str:
+RECOMMENDATION = {"inconclusive_gate_not_passed": "Hold", "mixed_inconclusive": "Hold",
+                  "biological_response": "Go", "direct_contamination": "No-go"}
+
+
+def pct(x: float) -> str:
+    return f"{100 * x:.0f}%"
+
+
+def build_report(variant_results, decision, placebo, recorders, split, robustness, listening, checksum: str) -> str:
     count, own_day, loro = robustness
     table = results_table(variant_results)
     calls = table[table["hypothesis"] == HYPOTHESIS]
@@ -107,11 +115,17 @@ def build_report(variant_results, decision, placebo, recorders, split, robustnes
     omitted = loro[loro["omitted"] != "none"]
     flagged = sorted(set(omitted.loc[omitted["influential"], "omitted"]))
     flagged_text = " and ".join(flagged) if flagged else "no recorder"
+    lt = listening.set_index("group")
+    pos, neg = lt.loc["yamnet_positive_all"], lt.loc["yamnet_negative_all"]
+    strata = lt.loc[[g for g in lt.index if g.startswith("yamnet_negative_") and g != "yamnet_negative_all"]]
+    strata_text = ", ".join(f"{g.replace('yamnet_negative_', '')} {pct(r.share_yes)}" for g, r in strata.iterrows())
+    peak = strata["share_yes"].idxmax().replace("yamnet_negative_", "")
+    recommendation = RECOMMENDATION[overall["comparison"]]
     gate_line = (f"Gate: variant 1 primary isolated call rate needs two-sided p < 0.05. Observed p = {f(gate['two_sided_p'])}."
                  if overall["comparison"] == "inconclusive_gate_not_passed" else overall["note"])
     return f"""# Playback Experiment: results and verdict
 
-Status: working draft. Hypotheses: the lead's `configs/hypotheses.json`. Listening review pending.
+Status: final report for handover, December 2026. Hypotheses: the lead's `configs/hypotheses.json`.
 Dataset SHA-256: `{checksum}`. All numbers come from `results/tables/` via `src/make_report.py`.
 
 ## Question
@@ -148,7 +162,9 @@ Events: 29 (11 complete isolated, 11 complete overlapping, 7 incomplete). The pr
 - **Leave-one-recorder-out.** Omitting {flagged_text} flips the sign of the estimate (flagged in {int(omitted['influential'].sum())} of {len(omitted)} refits). No omission brings p below 0.05 (smallest {f(omitted['two_sided_p'].min())}).
 - **By recorder (variant 1).** Audio_Moth_1 to 4 average {f(weighted_mean(near), 2, True)} ({int(near['events'].sum())} events). Audio_Moth_5 and 6 average {f(weighted_mean(far), 2, True)} ({int(far['events'].sum())} events). These two recorders have no presence-free days, so their baselines are thin.
 - **YAMNet detection split (descriptive).** Mean contrast {f(all_ev.loc[True, 'mean_contrast'], 2, True)} for the {int(all_ev.loc[True, 'events'])} events with a detection and {f(all_ev.loc[False, 'mean_contrast'], 2, True)} for the {int(all_ev.loc[False, 'events'])} without. The split is confounded with recorder.
-- **Listening review:** pending.
+- **Listening review (descriptive, one reviewer, 200 clips).** YAMNet-positive clips: {int(pos['yes'])} of {int(pos['n'])} had audible human presence (95% interval {f(pos['wilson_low'])} to {f(pos['wilson_high'])}). YAMNet-negative clips: {int(neg['yes'])} of {int(neg['n'])} did ({pct(neg['share_yes_pool_weighted'])} weighted to the pool, {pct(neg['share_yes_or_unsure'])} if the {int(neg['unsure'])} unsure clips count). Share audible in the unflagged clips by position: {strata_text}. It is highest at {peak}.
+  - YAMNet flags are reliable here, but it misses audible human sound. Variants 4a to 4c remove only flagged clips, so they can still contain direct sound.
+  - Scope: on-trail events, clips with no overlapping simulated sound (clips overlapping a vehicle, gunshot or chainsaw were excluded). The reviewer is the experiment owner, so the review is not independent. Protocol: `results/listening/PROTOCOL.md`.
 
 Figures: `results/figures/fig_placebo.png`, `fig_leave_one_recorder_out.png`, `fig_count_model.png`.
 
@@ -157,19 +173,28 @@ Figures: `results/figures/fig_placebo.png`, `fig_leave_one_recorder_out.png`, `f
 - Only 5 days of recording, so time-of-day baselines rest on few days.
 - Audio_Moth_5 and 6 hold 16 of 29 events and have no strict placebo controls.
 - 7 of 29 events have an incomplete -3 h to +12 h path.
-- YAMNet non-detection does not prove the event was inaudible.
+- YAMNet non-detection does not prove the event was inaudible: the listening review found audible human sound in {int(neg['yes'])} of {int(neg['n'])} unflagged clips.
+- The listening review has one reviewer (the experiment owner) and covers only clips with no overlapping simulated sound.
+- The dataset labels the 2 off-trail events from 0 to +5 minutes, while the lead's assumed interval is 600 seconds either side. No result depends on it. Question open with the lead.
 - Clustered standard errors are unstable with 6 recorders and 5 dates: the count-model p-value is {f(c1['two_sided_p'], 2)} or {f(c1['two_sided_p_two_way'], 2)} depending on how the clusters are drawn.
 - 31 of 72 model fits used the optimizer fallback, and one had no valid standard error.
 - Time zero is the moment the simulation event took place (confirmed by the lead, November 19, 2026). Each event is tied to one 3-second clip, so its timing is accurate to about one clip. Windows are described as minutes after time zero, not as after playback, because no sound was played for human presence.
 
+## Recommendation
+
+- **{recommendation}**, for this experiment only. Hold means: do not treat the disturbance signal as a clean ecological label, and do not reject it either. Collect the data listed below, then rerun.
+- The mapping (inconclusive or mixed: hold; biological response: go; direct contamination: no-go) was written after the verdict was known. See `DEVIATIONS.md`. It does not decide the December go/no-go.
+- The result is not yet ready to support a biological-versus-direct-sound conclusion.
+
 ## For the December decision
 
 - Result to carry forward: inconclusive. The pre-registered test shows no detectable response, so neither a biological response nor the direct sound of the event can be attributed.
-- To resolve it: more events with clean baselines (recordings on days without simulated events at the Audio_Moth_5 and 6 sites), the lead's hypotheses file, and the listening review.
+- Direct human sound is audible in the recordings (listening review), so a call-rate change near an event should not be read as biology without accounting for it.
+- To resolve it: more events with clean baselines (recordings on days without simulated events at the Audio_Moth_5 and 6 sites) and the lead's answers on the open questions in `README.md`.
 
 ## Reproducibility
 
-- Steps 1 to 13 in `README.md` regenerate every table and figure. Seeds are fixed.
+- Steps 1 to 14 in `README.md` regenerate every table and figure. Seeds are fixed.
 - Choices were fixed in `PREREGISTRATION.md` before the analysis. Every later change is in `DEVIATIONS.md`.
 """
 
@@ -182,6 +207,7 @@ def main() -> None:
         variant_results, pd.read_csv(TABLES / "decision_summary.csv"), pd.read_csv(TABLES / "placebo_results.csv"),
         pd.read_csv(TABLES / "variant_recorder_results.csv"), pd.read_csv(TABLES / "yamnet_split_summary.csv"),
         tuple(pd.read_csv(TABLES / f"robustness_{n}.csv") for n in ("count_model", "leave_own_day", "leave_one_recorder")),
+        pd.read_csv(TABLES / "listening_summary.csv"),
         (REPO / "reference" / "dataset_checksum.txt").read_text().split()[0],
     )
     (REPO / "REPORT.md").write_text(text, encoding="utf-8", newline="\n")

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Playback Experiment: Final Report</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+:root { --ink:#1d232a; --muted:#5b6470; --accent:#1f5fa8; --line:#d9dde3; --bg:#faf6ee; --soft:#f1ebdd; }
+* { box-sizing:border-box; }
+html,body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.slide { width:1280px; height:720px; padding:56px 72px 64px; position:relative; page-break-after:always; overflow:hidden; display:flex; flex-direction:column; }
+.slide:last-child { page-break-after:auto; }
+.kicker { font-size:15px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700; margin:0 0 10px; }
+h1 { font-size:40px; line-height:1.15; margin:0 0 26px; font-weight:700; }
+h2 { font-size:21px; margin:0 0 6px; font-weight:700; }
+ul { margin:0; padding-left:22px; } li { font-size:19px; line-height:1.4; margin:4px 0; }
+.item { display:flex; gap:20px; padding:16px 0; border-top:1px solid var(--line); }
+.item:first-of-type { border-top:none; padding-top:0; }
+.num { flex:0 0 40px; height:40px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:20px; display:flex; align-items:center; justify-content:center; margin-top:2px; }
+.body { flex:1; }
+.footer { position:absolute; left:72px; right:72px; bottom:24px; display:flex; justify-content:space-between; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:8px; }
+.title-slide { justify-content:center; background:linear-gradient(135deg,#f3f6fa 0%,#ffffff 70%); }
+.title-slide h1 { font-size:58px; margin-bottom:16px; }
+.sub { font-size:24px; color:var(--muted); margin:0 0 34px; }
+.meta { font-size:19px; line-height:1.7; }
+a { color:var(--accent); text-decoration:none; font-weight:600; }
+.verdict { background:var(--soft); border-left:6px solid var(--accent); padding:16px 22px; font-size:22px; font-weight:600; margin-bottom:18px; }
+.two { display:flex; gap:36px; align-items:flex-start; }
+.two > div { flex:1; min-width:0; }
+.two svg { width:100%; height:auto; }
+.mid li { font-size:20px; margin:4px 0; } .mid h2 { font-size:22px; }
+.big li { font-size:23px; margin:8px 0; } .big h2 { font-size:25px; margin-bottom:8px; } .big .item { padding:22px 0; }
+.stat { display:flex; gap:28px; margin-top:18px; }
+.stat div { flex:1; background:var(--soft); border-radius:8px; padding:14px 18px; }
+.stat b { display:block; font-size:30px; color:var(--accent); }
+.stat span { font-size:15px; color:var(--muted); }
+code { font-family:Consolas,"Courier New",monospace; font-size:.92em; background:#eef1f5; padding:1px 5px; border-radius:4px; }
+.tag { display:inline-block; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:1px 7px; margin-left:8px; vertical-align:middle; }
+</style></head><body>
+
+<section class="slide title-slide">
+  <p class="kicker">Team Toucanet &middot; Kashmir World Foundation</p>
+  <h1>Playback Experiment: Final Report</h1>
+  <p class="sub">Is the response to simulated human presence a biological change in animal calls, or the direct sound of the event?</p>
+  <div class="meta">
+    Rashi Tyagi &middot; December 2026<br>
+    Repository: <a href="https://github.com/ratyagi/toucanet-playback-sensitivity">github.com/ratyagi/toucanet-playback-sensitivity</a><br>
+    Status: final report for handover. Verdict: Inconclusive. Recommendation: hold.
+  </div>
+</section>
+
+<section class="slide big">
+  <p class="kicker">Context</p>
+  <h1>The question and the method</h1>
+  <ul>
+    <li><b>Question:</b> After a simulated human is logged at a recorder, do animals change their calls? Or does the detector only hear the people?</li>
+    <li><b>Data:</b> 6 AudioMoth recorders, 5 days, 29 human-presence events (11 complete isolated, 11 complete overlapping, 7 incomplete).</li>
+    <li><b>Measure:</b> Call rate after time zero, minus a baseline for the same recorder and time of day.</li>
+    <li><b>Test:</b> Random-intercept model by recorder on 10 isolated events. The gate is two-sided p below 0.05 for the original 0-60 minute analysis.</li>
+    <li><b>Controls:</b> 7 variants, a placebo-in-time test (1,000 draws), and a blind listening review of 200 clips.</li>
+    <li><b>Rules fixed first:</b> <code>PREREGISTRATION.md</code> before any variant ran. Every later change is in <code>DEVIATIONS.md</code>.</li>
+  </ul>
+  <div class="footer"><span>Playback Experiment: Final Report</span><span>2</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Result 1</p>
+  <h1>The pre-registered test is inconclusive</h1>
+  <div class="two">
+    <div style="flex:0 0 440px">
+      <div class="verdict">Gate fails: p&nbsp;=&nbsp;0.64. It needs p&nbsp;&lt;&nbsp;0.05.</div>
+      <ul>
+        <li>The lead's reference result reproduces: -0.41 calls per minute.</li>
+        <li>All 7 variants give a small drop of 0.34 to 0.58 calls per minute. Every interval includes zero.</li>
+        <li>The test cannot detect changes smaller than 1.59 to 2.64 calls per minute.</li>
+        <li>This is not evidence of no effect.</li>
+      </ul>
+    </div>
+    <div><svg viewBox="0 0 760 388" width="760" role="img" aria-label="Estimate and 95% interval for each variant. All intervals include zero.">
+<line x1="363.3" y1="16.0" x2="363.3" y2="324" stroke="#e3dccb" stroke-width="1"/>
+<text x="363.3" y="348" text-anchor="middle" font-size="18" fill="#5b6470">-3</text>
+<line x1="430.0" y1="16.0" x2="430.0" y2="324" stroke="#e3dccb" stroke-width="1"/>
+<text x="430.0" y="348" text-anchor="middle" font-size="18" fill="#5b6470">-2</text>
+<line x1="496.7" y1="16.0" x2="496.7" y2="324" stroke="#e3dccb" stroke-width="1"/>
+<text x="496.7" y="348" text-anchor="middle" font-size="18" fill="#5b6470">-1</text>
+<line x1="563.3" y1="16.0" x2="563.3" y2="324" stroke="#e3dccb" stroke-width="1"/>
+<text x="563.3" y="348" text-anchor="middle" font-size="18" fill="#5b6470">0</text>
+<line x1="630.0" y1="16.0" x2="630.0" y2="324" stroke="#e3dccb" stroke-width="1"/>
+<text x="630.0" y="348" text-anchor="middle" font-size="18" fill="#5b6470">+1</text>
+<line x1="696.7" y1="16.0" x2="696.7" y2="324" stroke="#e3dccb" stroke-width="1"/>
+<text x="696.7" y="348" text-anchor="middle" font-size="18" fill="#5b6470">+2</text>
+<line x1="563.3" y1="16.0" x2="563.3" y2="324" stroke="#2b3138" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="316" y="44.0" text-anchor="end" font-size="18" fill="#2b3138"><tspan font-weight="700">1</tspan>  0-60 min</text>
+<line x1="422.8" y1="38.0" x2="649.3" y2="38.0" stroke="#1f5fa8" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="536.0" cy="38.0" r="6.5" fill="#1f5fa8" stroke="#faf6ee" stroke-width="2"/>
+<text x="316" y="88.0" text-anchor="end" font-size="18" fill="#2b3138"><tspan font-weight="700">2</tspan>  15-60 min</text>
+<line x1="389.8" y1="82.0" x2="673.0" y2="82.0" stroke="#1f5fa8" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="531.4" cy="82.0" r="6.5" fill="#1f5fa8" stroke="#faf6ee" stroke-width="2"/>
+<text x="316" y="132.0" text-anchor="end" font-size="18" fill="#2b3138"><tspan font-weight="700">2b</tspan>  20-60, 5-min bins</text>
+<line x1="418.7" y1="126.0" x2="630.8" y2="126.0" stroke="#1f5fa8" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="524.7" cy="126.0" r="6.5" fill="#1f5fa8" stroke="#faf6ee" stroke-width="2"/>
+<text x="316" y="176.0" text-anchor="end" font-size="18" fill="#2b3138"><tspan font-weight="700">3</tspan>  buffered window</text>
+<line x1="351.1" y1="170.0" x2="703.7" y2="170.0" stroke="#1f5fa8" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="527.4" cy="170.0" r="6.5" fill="#1f5fa8" stroke="#faf6ee" stroke-width="2"/>
+<text x="316" y="220.0" text-anchor="end" font-size="18" fill="#2b3138"><tspan font-weight="700">4a</tspan>  as 1, YAMNet removed</text>
+<line x1="426.4" y1="214.0" x2="654.5" y2="214.0" stroke="#1f5fa8" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="540.4" cy="214.0" r="6.5" fill="#1f5fa8" stroke="#faf6ee" stroke-width="2"/>
+<text x="316" y="264.0" text-anchor="end" font-size="18" fill="#2b3138"><tspan font-weight="700">4b</tspan>  as 2, YAMNet removed</text>
+<line x1="389.9" y1="258.0" x2="674.7" y2="258.0" stroke="#1f5fa8" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="532.3" cy="258.0" r="6.5" fill="#1f5fa8" stroke="#faf6ee" stroke-width="2"/>
+<text x="316" y="308.0" text-anchor="end" font-size="18" fill="#2b3138"><tspan font-weight="700">4c</tspan>  as 2b, YAMNet removed</text>
+<line x1="418.6" y1="302.0" x2="630.7" y2="302.0" stroke="#1f5fa8" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="524.7" cy="302.0" r="6.5" fill="#1f5fa8" stroke="#faf6ee" stroke-width="2"/>
+<text x="530" y="378" text-anchor="middle" font-size="16" fill="#5b6470">Change in call rate (calls per minute), 95% interval</text></svg></div>
+  </div>
+  <div class="footer"><span>Playback Experiment: Final Report</span><span>3</span></div>
+</section>
+
+<section class="slide big">
+  <p class="kicker">Result 2</p>
+  <h1>Exploratory checks: nothing is stable</h1>
+  <div class="item"><div class="num">1</div><div class="body"><h2>The sign depends on the baseline <span class="tag">exploratory</span></h2><ul>
+    <li>Without baseline adjustment the estimate is +0.68 (p = 0.28). Audio_Moth_1 to 4 average +0.66, Audio_Moth_5 and 6 average -1.91.</li>
+    <li>Leaving out Audio_Moth_6 flips the sign. Audio_Moth_5 and 6 have no presence-free days.</li></ul></div></div>
+  <div class="item"><div class="num">2</div><div class="body"><h2>The placebo and count model show no clear drop <span class="tag">exploratory</span></h2><ul>
+    <li>Placebo-in-time (5 events): observed +0.47, placebo range -1.36 to +0.47. One-sided test for a drop: p = 0.97.</li>
+    <li>Count model: rate ratio 0.64, p = 0.03 or 0.16 depending on the clustering. The pre window is already 0.82 of baseline, and post against pre gives p = 0.50.</li></ul></div></div>
+  <div class="footer"><span>Playback Experiment: Final Report</span><span>4</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Result 3</p>
+  <h1>Listening review: YAMNet misses audible human sound</h1>
+  <div class="two">
+    <div style="flex:0 0 480px">
+      <div class="verdict">20 of 100 unflagged clips have audible human sound.</div>
+      <ul>
+        <li>YAMNet-positive clips: 100 of 100 audible. The flags are reliable.</li>
+        <li>YAMNet-negative clips: 20 of 100 audible, 18% weighted to the pool, 31% if the 11 unsure clips count.</li>
+        <li>Variants 4a to 4c remove only flagged clips, so they can still contain direct sound.</li>
+        <li>One reviewer (me), blind to label and position. Clips with no overlapping simulated sound only.</li>
+      </ul>
+    </div>
+    <div><svg viewBox="0 0 640 380" width="640" role="img" aria-label="Share of YAMNet-negative clips with audible human sound, by position">
+<line x1="60.0" y1="300" x2="630" y2="300" stroke="#e3dccb" stroke-width="1"/>
+<text x="52.0" y="306" text-anchor="end" font-size="16" fill="#5b6470">0%</text>
+<line x1="60.0" y1="160" x2="630" y2="160" stroke="#e3dccb" stroke-width="1"/>
+<text x="52.0" y="166" text-anchor="end" font-size="16" fill="#5b6470">25%</text>
+<line x1="60.0" y1="20" x2="630" y2="20" stroke="#e3dccb" stroke-width="1"/>
+<text x="52.0" y="26" text-anchor="end" font-size="16" fill="#5b6470">50%</text>
+<rect x="74" y="272" width="78" height="28" rx="4" fill="#1f5fa8"/>
+<text x="113" y="264" text-anchor="middle" font-size="18" font-weight="700" fill="#2b3138">5%</text>
+<text x="113" y="324" text-anchor="middle" font-size="15" fill="#2b3138">-10 to -6</text>
+<rect x="180" y="132" width="78" height="168" rx="4" fill="#1f5fa8"/>
+<text x="219" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#2b3138">30%</text>
+<text x="219" y="324" text-anchor="middle" font-size="15" fill="#2b3138">-6 to -2</text>
+<rect x="286" y="76" width="78" height="224" rx="4" fill="#1f5fa8"/>
+<text x="325" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#2b3138">40%</text>
+<text x="325" y="324" text-anchor="middle" font-size="15" fill="#2b3138">-2 to +2</text>
+<rect x="392" y="160" width="78" height="140" rx="4" fill="#1f5fa8"/>
+<text x="431" y="152" text-anchor="middle" font-size="18" font-weight="700" fill="#2b3138">25%</text>
+<text x="431" y="324" text-anchor="middle" font-size="15" fill="#2b3138">+2 to +6</text>
+<rect x="498" y="300" width="78" height="1" rx="4" fill="#1f5fa8"/>
+<text x="537" y="292" text-anchor="middle" font-size="18" font-weight="700" fill="#2b3138">0%</text>
+<text x="537" y="324" text-anchor="middle" font-size="15" fill="#2b3138">+6 to +10</text>
+<text x="345" y="360" text-anchor="middle" font-size="16" fill="#5b6470">Minutes from time zero (4-minute positions), 20 clips each</text></svg></div>
+  </div>
+  <div class="footer"><span>Playback Experiment: Final Report</span><span>5</span></div>
+</section>
+
+<section class="slide mid">
+  <p class="kicker">Conclusion</p>
+  <h1>Recommendation: hold</h1>
+  <div class="item"><div class="num">1</div><div class="body"><h2>What the result supports</h2><ul>
+    <li>No detectable response in the pre-registered test, so nothing can be attributed to biology or to direct sound.</li>
+    <li>Human sound is audible in the recordings, so a call-rate change near an event is not clean evidence of biology.</li>
+    <li>The result is not yet ready to support a biological-versus-direct-sound conclusion.</li></ul></div></div>
+  <div class="item"><div class="num">2</div><div class="body"><h2>What hold means</h2><ul>
+    <li>Do not treat the disturbance signal as a clean ecological label, and do not reject it either.</li>
+    <li>The mapping was written after the verdict was known. It covers this experiment only, not the December go/no-go.</li></ul></div></div>
+  <div class="item"><div class="num">3</div><div class="body"><h2>What would settle it</h2><ul>
+    <li>Recordings on days without simulated events at Audio_Moth_5 and 6, so baselines exist.</li>
+    <li>The lead's answers: off-trail window label, placebo exclusion, December table owner.</li></ul></div></div>
+  <div class="footer"><span>Playback Experiment: Final Report</span><span>6</span></div>
+</section>
+
+<section class="slide big">
+  <p class="kicker">Repository</p>
+  <h1>Everything is in GitHub and reproducible</h1>
+  <ul>
+    <li><b>Link:</b> <a href="https://github.com/ratyagi/toucanet-playback-sensitivity">github.com/ratyagi/toucanet-playback-sensitivity</a></li>
+    <li><b>Run it:</b> The steps in <code>README.md</code> rebuild every table, figure, the report and this deck. All seeds are fixed.</li>
+    <li><b>Plan and rules:</b> <code>PREREGISTRATION.md</code> (fixed first) and <code>DEVIATIONS.md</code> (every later change).</li>
+    <li><b>Results:</b> <code>REPORT.md</code>, <code>results/tables/</code>, <code>results/figures/</code>. Listening protocol: <code>results/listening/PROTOCOL.md</code>.</li>
+    <li><b>Data:</b> The raw dataset is not in git. Its SHA-256 is in <code>reference/dataset_checksum.txt</code>.</li>
+  </ul>
+  <div class="stat">
+    <div><b>29</b><span>events rebuilt and checked</span></div>
+    <div><b>7</b><span>variants compared</span></div>
+    <div><b>200</b><span>clips reviewed blind</span></div>
+  </div>
+  <div class="footer"><span>Playback Experiment: Final Report</span><span>7</span></div>
+</section>
+</body></html>
