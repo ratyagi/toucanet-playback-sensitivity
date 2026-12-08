@@ -166,7 +166,7 @@ All three are exploratory and cannot change the verdict. Specifications are fixe
 - [ ] Send the final report and deck to the lead. His answer on `Sim Relative Time` arrived on November 19 and matches the relayed description, so only the wording of the status lines changed.
 - [ ] Tag the repository (for example `v1.0-report`) and push.
 - [ ] Hand the verdict to the team for the December LODO comparison. Ask the lead who collects it, since the Fall Plan names no owner.
-- [ ] List follow-up needs: more recording days at the Audio_Moth_5 and 6 sites and days without simulated events, so baselines exist.
+- [x] List follow-up needs (see "Follow-up needs" below): more recording days at the Audio_Moth_5 and 6 sites and days without simulated events, so baselines exist.
 - **Done when:** the lead has signed off and the tag is pushed.
 
 ## Open issues
@@ -188,6 +188,15 @@ Updated December 8, 2026. Nothing in this repository is open. The verdict is inc
 - **Placebo exclusion:** the position-matched drop was implemented and logged. Is it the intended choice?
 - **December LODO table:** the Fall Plan names no owner for collecting this result. Who collects it?
 - **Fit stability:** 31 of 72 model fits used the optimizer fallback and one had no valid standard error. This is the lead's fitting code, unchanged. Any preferred handling?
+
+## Follow-up needs
+
+For anyone who picks this up after the handover:
+- **Clean baselines:** recordings at the Audio_Moth_5 and 6 sites on days without simulated events. These two recorders hold 16 of 29 events and drive the sign of the estimate.
+- **More events:** the test cannot detect changes below about 1.6 to 2.6 calls per minute with 10 isolated events. More isolated events are the only way to lower that.
+- **Direct sound:** YAMNet missed audible human sound in 20 of 100 unflagged clips, mostly within 6 minutes of time zero. A rerun should remove the whole -6 to +6 minute window, not only flagged clips.
+- **Second listener:** an independent reviewer on the same 200 clips would make the listening result independent.
+- **Lead's answers:** the four questions under "Open issues".
 
 ## How to reproduce
 
