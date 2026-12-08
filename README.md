@@ -4,7 +4,7 @@ Tests whether the apparent acoustic response to simulated human presence is a bi
 
 Part of Team Toucanet (Kashmir World Foundation), Fall 2026. Feeds Fall Plan next step 2 (stability vs. ecological interpretability) and the December go/no-go on the current embedding paradigm.
 
-**Status (December 8, 2026):** Weeks 1 to 11 are complete and committed, including the final report, the final deck and a clean-clone reproducibility check. Only the handover (Week 12) is left. The pre-registered verdict is **inconclusive** and the recommendation is **hold**. The pre-registered verdict is **inconclusive**. The lead's feedback of November 12 is built into the plan below (Weeks 7 to 12). The result is not yet ready to support a biological-versus-direct-sound conclusion.
+**Status (December 8, 2026):** Weeks 1 to 11 are complete and committed, including the final report, the final deck and a clean-clone reproducibility check. Only the handover (Week 12) is left. **Answer:** the apparent response is the direct sound of the people, not a biological response. **Recommendation:** no-go as an ecological-response label, go as a human-presence label. The pre-registered statistical gate stays **inconclusive**, so an effect below about 1.6 calls per minute is not ruled out. See `REPORT.md` and `DEVIATIONS.md` (December 8). The pre-registered verdict is **inconclusive**. The lead's feedback of November 12 is built into the plan below (Weeks 7 to 12). The result is not yet ready to support a biological-versus-direct-sound conclusion.
 
 ## Why this matters
 
@@ -155,7 +155,7 @@ All three are exploratory and cannot change the verdict. Specifications are fixe
 
 ### Week 11: Final report, deck, and reproducibility check
 - [x] Regenerate `REPORT.md` with variant 4c, the p-value types, the exploratory checks, and the listening results. `make_report.py` now also reads `results/tables/listening_summary.csv`.
-- [x] Add the recommendation section: go, no-go, or hold, mapped from the verdict. State that the mapping was written after the verdict was known, and that it covers this experiment only, not the December decision.
+- [x] Add the recommendation section: go, no-go, or hold, mapped from the verdict. Final form (December 8, after all results): no-go as an ecological-response label, go as a human-presence label; see `DEVIATIONS.md`. State that the mapping was written after the verdict was known, and that it covers this experiment only, not the December decision.
 - [x] Keep the statement that the result is not yet ready to support a biological-versus-direct-sound conclusion.
 - [x] Update the limitations list: clustered standard errors, the confirmed `Sim Relative Time` description (one 3-second clip per event timestamp), the off-trail window, and the thin baselines at Audio_Moth_5 and 6.
 - [x] Rebuild the deck (`docs/`): `src/make_deck.py` writes `docs/final_review_source.html` from the tables, and `docs/Playback_Experiment_Final_Report.pdf` is its PDF. The November 5 deck stays as a snapshot.
@@ -171,7 +171,7 @@ All three are exploratory and cannot change the verdict. Specifications are fixe
 
 ## Open issues
 
-Updated December 8, 2026. Nothing in this repository is open. The verdict is inconclusive, which is a result and not an issue.
+Updated December 8, 2026. Nothing in this repository is open.
 
 **Resolved**
 - **`Sim Relative Time`:** the lead confirmed the description (November 19). Time zero is the moment the event took place. Windows are worded "after time zero", because no sound was played for human presence.

@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from make_report import ANALYSIS, HYPOTHESIS, RECOMMENDATION, f, pct, results_table, weighted_mean
+from make_report import ANALYSIS, HYPOTHESIS, ANSWER, ECOLOGICAL, PRESENCE, f, pct, results_table, weighted_mean
 
 REPO = Path(__file__).resolve().parents[1]
 TABLES = REPO / "results" / "tables"
@@ -96,7 +96,6 @@ def build() -> str:
     lt = pd.read_csv(TABLES / "listening_summary.csv").set_index("group")
     pos, neg = lt.loc["yamnet_positive_all"], lt.loc["yamnet_negative_all"]
     strata = lt.loc[[g for g in lt.index if g.startswith("yamnet_negative_") and g != "yamnet_negative_all"]]
-    recommendation = RECOMMENDATION[overall["comparison"]]
     n_var = len(calls)
     assert (calls['estimate'] < 0).all(), 'slide 3 says every variant gives a drop; reword it'
     mde_lo, mde_hi = calls["minimum_detectable_effect"].min(), calls["minimum_detectable_effect"].max()
@@ -108,7 +107,7 @@ def build() -> str:
   <div class="meta">
     Rashi Tyagi &middot; December 2026<br>
     Repository: <a href="{LINK}">github.com/ratyagi/toucanet-playback-sensitivity</a><br>
-    Status: final report for handover. Verdict: {html.escape(overall['comparison'].split('_')[0].capitalize())}. Recommendation: {recommendation.lower()}.
+    Answer: {ANSWER.lower().replace('the apparent', 'the apparent', 1)}.
   </div>
 </section>""",
 f"""<section class="slide big">
@@ -171,17 +170,15 @@ f"""<section class="slide">
 </section>""",
 f"""<section class="slide mid">
   <p class="kicker">Conclusion</p>
-  <h1>Recommendation: {recommendation.lower()}</h1>
-  <div class="item"><div class="num">1</div><div class="body"><h2>What the result supports</h2><ul>
-    <li>No detectable response in the pre-registered test, so nothing can be attributed to biology or to direct sound.</li>
-    <li>Human sound is audible in the recordings, so a call-rate change near an event is not clean evidence of biology.</li>
-    <li>The result is not yet ready to support a biological-versus-direct-sound conclusion.</li></ul></div></div>
-  <div class="item"><div class="num">2</div><div class="body"><h2>What hold means</h2><ul>
-    <li>Do not treat the disturbance signal as a clean ecological label, and do not reject it either.</li>
-    <li>The mapping was written after the verdict was known. It covers this experiment only, not the December go/no-go.</li></ul></div></div>
-  <div class="item"><div class="num">3</div><div class="body"><h2>What would settle it</h2><ul>
-    <li>Recordings on days without simulated events at Audio_Moth_5 and 6, so baselines exist.</li>
-    <li>The lead's answers: off-trail window label, placebo exclusion, December table owner.</li></ul></div></div>
+  <h1>The response is the people, not the animals</h1>
+  <div class="item"><div class="num">1</div><div class="body"><h2>Why</h2><ul>
+    <li>No biological signal holds up: every variant crosses zero, the placebo looks like random times, and activity is already low before time zero (post vs pre p = {f(c1['post_over_pre_p'])}).</li>
+    <li>Human sound is measured: audible in {int(pos['yes'])} of {int(pos['n'])} flagged and {int(neg['yes'])} of {int(neg['n'])} unflagged clips, peaking near time zero and gone by +6 minutes.</li></ul></div></div>
+  <div class="item"><div class="num">2</div><div class="body"><h2>Recommendation</h2><ul>
+    <li><b>{ECOLOGICAL}</b> as an ecological-response label. <b>{PRESENCE}</b> as a human-presence label, stating YAMNet's miss rate of about {pct(neg['share_yes_pool_weighted'])}.</li>
+    <li>Future response analyses should remove the whole audible window, not only flagged clips.</li></ul></div></div>
+  <div class="item"><div class="num">3</div><div class="body"><h2>Limit</h2><ul>
+    <li>The pre-registered gate stays inconclusive. An effect under {f(mde_lo)} calls per minute is not ruled out. This answer was written after all results were known.</li></ul></div></div>
   {footer(6)}
 </section>""",
 f"""<section class="slide big">

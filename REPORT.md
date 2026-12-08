@@ -7,7 +7,15 @@ Dataset SHA-256: `54a74d263b668adc2253eda261c1b1f532086d2671c94d3ccd467bb36e3a5a
 
 Is the apparent acoustic response to simulated human presence a biological change in animal vocal activity, or the direct sound of the event itself (for human presence, the people the recorder hears)?
 
-## Verdict: Inconclusive
+## Answer: The apparent response is the direct sound of the people, not a biological response
+
+- **No biological response holds up.** All 7 variants are small (-0.58 to -0.34 calls per minute) and cross zero. The placebo test puts the observed value inside the range for random times. The count model shows activity already at 0.82 of baseline before time zero and no change from before to after (p = 0.50), so nothing starts at the event. Leaving out Audio_Moth_6 flips the sign.
+- **Direct human sound is measured.** In a blind review, people were audible in 100 of 100 YAMNet-flagged clips and in 20 of 100 unflagged clips. In unflagged clips it peaks at 40% around -2 to +2 min and falls to 0% by +6 to +10 min: the pattern of people passing a recorder.
+- **Together:** the one thing that reliably changes at a human-presence event is the sound of the humans. Nothing biological rises above it.
+- **Limit:** a biological effect smaller than the test can detect (1.59 to 2.64 calls per minute) is not ruled out.
+- This answer uses all the evidence, including the listening review, and was written after the results were known. See `DEVIATIONS.md`.
+
+## Pre-registered verdict: Inconclusive
 
 - Gate: variant 1 primary isolated call rate needs two-sided p < 0.05. Observed p = 0.64.
 - There is no detectable original effect to attribute, so the other variants are descriptive.
@@ -65,15 +73,14 @@ Figures: `results/figures/fig_placebo.png`, `fig_leave_one_recorder_out.png`, `f
 
 ## Recommendation
 
-- **Hold**, for this experiment only. Hold means: do not treat the disturbance signal as a clean ecological label, and do not reject it either. Collect the data listed below, then rerun.
-- The mapping (inconclusive or mixed: hold; biological response: go; direct contamination: no-go) was written after the verdict was known. See `DEVIATIONS.md`. It does not decide the December go/no-go.
-- The result is not yet ready to support a biological-versus-direct-sound conclusion.
+- **No-go for using the disturbance signal as an ecological-response label.** It does not show animals reacting to people.
+- **Go for using it as a human-presence label.** YAMNet flags were correct in 100 of 100 clips. It misses audible people in about 18% of unflagged clips near events, and this miss rate should be stated wherever the label is used.
+- Any future analysis of animal response near human events should remove the whole window where people are audible (here up to +6 min), not only YAMNet-flagged clips.
 
 ## For the December decision
 
-- Result to carry forward: inconclusive. The pre-registered test shows no detectable response, so neither a biological response nor the direct sound of the event can be attributed.
-- Direct human sound is audible in the recordings (listening review), so a call-rate change near an event should not be read as biology without accounting for it.
-- To resolve it: more events with clean baselines (recordings on days without simulated events at the Audio_Moth_5 and 6 sites) and the lead's answers on the open questions in `README.md`.
+- Carry forward: the disturbance signal measures human presence, not an ecological response.
+- What could still change the biological part: recordings on days without simulated events at the Audio_Moth_5 and 6 sites, and more isolated events, so a smaller effect could be detected.
 
 ## Reproducibility
 

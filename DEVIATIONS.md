@@ -242,3 +242,13 @@ First real run of `src/robustness.py` (exploratory, none of it can change the ve
 - Limitations list: adds the single reviewer and the off-trail window label. The YAMNet limitation now cites the listening result.
 - Status line changes from "working draft" to final report for handover. The statement that the result does not yet support a biological-versus-direct-sound conclusion stays.
 - `tests/test_report.py` is updated for these changes (status wording, listening line, recommendation, one-page limit raised from 90 to 110 lines).
+
+## 2026-12-08: Final interpretation and recommendation (written after all results were known)
+
+- The pre-registered verdict stays **inconclusive**. `src/decision.py` and its rules are unchanged. This entry adds an interpretation on top of the verdict, using all the evidence, including the listening review that came after the gate was fixed.
+- Conclusion: the apparent acoustic response at human-presence events is best explained by the direct sound of the people, not by a biological change in animal vocal activity.
+- Evidence for "no biological response": all 7 variants are small and cross zero; the placebo test puts the observed value inside the range for random times; the count model shows the rate already below baseline before time zero (pre 0.82) and no change from pre to post (p = 0.50); leaving out Audio_Moth_6 flips the sign.
+- Evidence for "direct sound": the blind listening review heard people in 100 of 100 YAMNet-flagged clips and in 20 of 100 unflagged clips, with a peak near time zero and none after +6 minutes, the pattern expected from people passing a recorder.
+- Limit kept in every statement: a biological effect smaller than the test can detect (about 1.6 to 2.6 calls per minute) is not ruled out.
+- Recommendation changes from "hold" (2026-12-08 Week 11 entry) to: **no-go** for using the disturbance signal as an ecological-response label; **go** for using it as a human-presence label, with YAMNet's measured miss rate near events stated.
+- Applies to `REPORT.md`, the final deck and the README status. Tests are updated to match.

@@ -57,8 +57,8 @@ def weighted_mean(df: pd.DataFrame) -> float:
     return float((df["events"] * df["mean_contrast"]).sum() / df["events"].sum())
 
 
-RECOMMENDATION = {"inconclusive_gate_not_passed": "Hold", "mixed_inconclusive": "Hold",
-                  "biological_response": "Go", "direct_contamination": "No-go"}
+ANSWER = "The apparent response is the direct sound of the people, not a biological response"
+ECOLOGICAL, PRESENCE = "No-go", "Go"  # as an ecological-response label; as a human-presence label (see DEVIATIONS.md, 2026-12-08)
 
 
 def pct(x: float) -> str:
@@ -120,7 +120,8 @@ def build_report(variant_results, decision, placebo, recorders, split, robustnes
     strata = lt.loc[[g for g in lt.index if g.startswith("yamnet_negative_") and g != "yamnet_negative_all"]]
     strata_text = ", ".join(f"{g.replace('yamnet_negative_', '')} {pct(r.share_yes)}" for g, r in strata.iterrows())
     peak = strata["share_yes"].idxmax().replace("yamnet_negative_", "")
-    recommendation = RECOMMENDATION[overall["comparison"]]
+    last = strata.iloc[-1]
+    late = strata.index[-1].replace("yamnet_negative_", "")
     gate_line = (f"Gate: variant 1 primary isolated call rate needs two-sided p < 0.05. Observed p = {f(gate['two_sided_p'])}."
                  if overall["comparison"] == "inconclusive_gate_not_passed" else overall["note"])
     return f"""# Playback Experiment: results and verdict
@@ -132,7 +133,15 @@ Dataset SHA-256: `{checksum}`. All numbers come from `results/tables/` via `src/
 
 Is the apparent acoustic response to simulated human presence a biological change in animal vocal activity, or the direct sound of the event itself (for human presence, the people the recorder hears)?
 
-## Verdict: {verdict}
+## Answer: {ANSWER}
+
+- **No biological response holds up.** All {len(calls)} variants are small ({f(calls['estimate'].min(), 2, True)} to {f(calls['estimate'].max(), 2, True)} calls per minute) and cross zero. The placebo test puts the observed value inside the range for random times. The count model shows activity already at {f(c1['pre_rate_ratio'])} of baseline before time zero and no change from before to after (p = {f(c1['post_over_pre_p'])}), so nothing starts at the event. Leaving out {flagged_text} flips the sign.
+- **Direct human sound is measured.** In a blind review, people were audible in {int(pos['yes'])} of {int(pos['n'])} YAMNet-flagged clips and in {int(neg['yes'])} of {int(neg['n'])} unflagged clips. In unflagged clips it peaks at {pct(strata['share_yes'].max())} around {peak} and falls to {pct(last.share_yes)} by {late}: the pattern of people passing a recorder.
+- **Together:** the one thing that reliably changes at a human-presence event is the sound of the humans. Nothing biological rises above it.
+- **Limit:** a biological effect smaller than the test can detect ({f(calls['minimum_detectable_effect'].min())} to {f(calls['minimum_detectable_effect'].max())} calls per minute) is not ruled out.
+- This answer uses all the evidence, including the listening review, and was written after the results were known. See `DEVIATIONS.md`.
+
+## Pre-registered verdict: {verdict}
 
 - {gate_line}
 - There is no detectable original effect to attribute, so the other variants are descriptive.
@@ -182,15 +191,14 @@ Figures: `results/figures/fig_placebo.png`, `fig_leave_one_recorder_out.png`, `f
 
 ## Recommendation
 
-- **{recommendation}**, for this experiment only. Hold means: do not treat the disturbance signal as a clean ecological label, and do not reject it either. Collect the data listed below, then rerun.
-- The mapping (inconclusive or mixed: hold; biological response: go; direct contamination: no-go) was written after the verdict was known. See `DEVIATIONS.md`. It does not decide the December go/no-go.
-- The result is not yet ready to support a biological-versus-direct-sound conclusion.
+- **{ECOLOGICAL} for using the disturbance signal as an ecological-response label.** It does not show animals reacting to people.
+- **{PRESENCE} for using it as a human-presence label.** YAMNet flags were correct in {int(pos['yes'])} of {int(pos['n'])} clips. It misses audible people in about {pct(neg['share_yes_pool_weighted'])} of unflagged clips near events, and this miss rate should be stated wherever the label is used.
+- Any future analysis of animal response near human events should remove the whole window where people are audible (here up to {late.split(' to ')[0]} min), not only YAMNet-flagged clips.
 
 ## For the December decision
 
-- Result to carry forward: inconclusive. The pre-registered test shows no detectable response, so neither a biological response nor the direct sound of the event can be attributed.
-- Direct human sound is audible in the recordings (listening review), so a call-rate change near an event should not be read as biology without accounting for it.
-- To resolve it: more events with clean baselines (recordings on days without simulated events at the Audio_Moth_5 and 6 sites) and the lead's answers on the open questions in `README.md`.
+- Carry forward: the disturbance signal measures human presence, not an ecological response.
+- What could still change the biological part: recordings on days without simulated events at the Audio_Moth_5 and 6 sites, and more isolated events, so a smaller effect could be detected.
 
 ## Reproducibility
 

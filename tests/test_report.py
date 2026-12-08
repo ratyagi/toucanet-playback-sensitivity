@@ -30,7 +30,7 @@ def test_table_shape_and_interval():
 
 def test_report_matches_tables():
     text = build()
-    assert "## Verdict: Inconclusive" in text
+    assert "## Pre-registered verdict: Inconclusive" in text and "## Answer: The apparent response is the direct sound of the people" in text
     v1 = mr.results_table(pd.read_csv(T / "variant_results.csv")).query("variant_id == '1' and hypothesis == 'primary_call_rate'").iloc[0]
     assert f"{v1['estimate']:+.2f}" in text and f"{v1['two_sided_p']:.2f}" in text
 
@@ -56,9 +56,10 @@ def test_listening_and_recommendation_match_tables():
     neg = lt.loc["yamnet_negative_all"]
     assert f"{int(neg['yes'])} of {int(neg['n'])} did" in text
     assert f"{100 * neg['share_yes_pool_weighted']:.0f}% weighted" in text
-    assert "**Hold**" in text and "written after the verdict was known" in text
+    assert "**No-go for using the disturbance signal as an ecological-response label.**" in text
+    assert "**Go for using it as a human-presence label.**" in text and "written after the results were known" in text
     assert "not independent" in text
-    assert "not yet ready to support a biological-versus-direct-sound conclusion" in text
+    assert "is not ruled out" in text
 
 
 if __name__ == "__main__":
